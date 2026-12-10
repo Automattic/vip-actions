@@ -1,163 +1,62 @@
+# Updates are batched into as few PRs as possible:
+# - GitHub Actions updates for the workflows and every action arrive in one weekly `github-actions` PR;
+# - npm minor and patch updates arrive in one weekly `minor-and-patch` PR, majors one package per PR;
+# - npm security fixes arrive in one `security-updates` PR per Dependabot run.
+#
+# Add each new action's directory to the `github-actions` list below.
+# To move one package out of a batch into its own PR (e.g. it breaks CI), add it to the group's
+# `exclude-patterns`. Dependabot then opens a separate PR for it. Remove the exclusion once that PR merges.
 version: 2
 
 updates:
-  - directory: '/'
+  - directories:
+      - '/'
+      - '/ai-changelog-generator'
+      - '/ai-changelog'
+      - '/changed-files-detector'
+      - '/changelog'
+      - '/custom-deployment'
+      - '/dependaban'
+      - '/dependabot-auto-merge'
+      - '/docs-doctor'
+      - '/expose-github-runtime'
+      - '/git-hash-security-check'
+      - '/junit-newrelic-processor'
+      - '/nodejs-setup'
+      - '/npm-prepare-release'
+      - '/npm-publish-prerelease'
+      - '/npm-publish'
+      - '/stale'
+      - '/swagger-validation'
     package-ecosystem: 'github-actions'
     schedule:
-      interval: 'daily'
+      interval: 'weekly'
     labels:
       - '[Status] Needs Review'
+    groups:
+      github-actions:
+        patterns:
+          - '*'
 
-  - directory: '/'
+  - directory: '/ai-changelog'
     package-ecosystem: 'npm'
     schedule:
-      interval: 'daily'
+      interval: 'weekly'
     labels:
       - '[Status] Needs Review'
-
-  - directory: './ai-changelog'
-    package-ecosystem: 'github-actions'
-    schedule:
-      interval: 'daily'
-    labels:
-      - '[Status] Needs Review'
-
-  - directory: './ai-changelog'
-    package-ecosystem: 'npm'
-    schedule:
-      interval: 'daily'
-    labels:
-      - '[Status] Needs Review'
-
-  - directory: './changed-files-detector'
-    package-ecosystem: 'github-actions'
-    schedule:
-      interval: 'daily'
-    labels:
-      - '[Status] Needs Review'
-
-  - directory: './changelog'
-    package-ecosystem: 'github-actions'
-    schedule:
-      interval: 'daily'
-    labels:
-      - '[Status] Needs Review'
-
-  - directory: './coverage-pr-comment'
-    package-ecosystem: 'github-actions'
-    schedule:
-      interval: 'daily'
-    labels:
-      - '[Status] Needs Review'
-
-  - directory: './coverage-pr-comment'
-    package-ecosystem: 'npm'
-    schedule:
-      interval: 'daily'
-    labels:
-      - '[Status] Needs Review'
-
-  - directory: './custom-deployment'
-    package-ecosystem: 'github-actions'
-    schedule:
-      interval: 'daily'
-    labels:
-      - '[Status] Needs Review'
-
-  - directory: './dependaban'
-    package-ecosystem: 'github-actions'
-    schedule:
-      interval: 'daily'
-    labels:
-      - '[Status] Needs Review'
-
-  - directory: './dependabot-auto-merge'
-    package-ecosystem: 'github-actions'
-    schedule:
-      interval: 'daily'
-    labels:
-      - '[Status] Needs Review'
-
-  - directory: './expose-github-runtime'
-    package-ecosystem: 'github-actions'
-    schedule:
-      interval: 'daily'
-    labels:
-      - '[Status] Needs Review'
-
-  - directory: './git-hash-security-check'
-    package-ecosystem: 'github-actions'
-    schedule:
-      interval: 'daily'
-    labels:
-      - '[Status] Needs Review'
+    groups:
+      security-updates:
+        applies-to: security-updates
+        patterns:
+          - '*'
+      minor-and-patch:
+        patterns:
+          - '*'
+        update-types: ['minor', 'patch']
 
   - directory: '/junit-newrelic-processor'
     package-ecosystem: 'docker'
     schedule:
-      interval: 'daily'
-    labels:
-      - '[Status] Needs Review'
-
-  - directory: './junit-newrelic-processor'
-    package-ecosystem: 'github-actions'
-    schedule:
-      interval: 'daily'
-    labels:
-      - '[Status] Needs Review'
-
-  - directory: './nodejs-setup'
-    package-ecosystem: 'github-actions'
-    schedule:
-      interval: 'daily'
-    labels:
-      - '[Status] Needs Review'
-
-  - directory: './npm-prepare-release'
-    package-ecosystem: 'github-actions'
-    schedule:
-      interval: 'daily'
-    labels:
-      - '[Status] Needs Review'
-
-  - directory: './npm-publish'
-    package-ecosystem: 'github-actions'
-    schedule:
-      interval: 'daily'
-    labels:
-      - '[Status] Needs Review'
-
-  - directory: './npm-publish-prerelease'
-    package-ecosystem: 'github-actions'
-    schedule:
-      interval: 'daily'
-    labels:
-      - '[Status] Needs Review'
-
-  - directory: './stale'
-    package-ecosystem: 'github-actions'
-    schedule:
-      interval: 'daily'
-    labels:
-      - '[Status] Needs Review'
-
-  - directory: './sticky-pr-comment'
-    package-ecosystem: 'github-actions'
-    schedule:
-      interval: 'daily'
-    labels:
-      - '[Status] Needs Review'
-
-  - directory: './sticky-pr-comment'
-    package-ecosystem: 'npm'
-    schedule:
-      interval: 'daily'
-    labels:
-      - '[Status] Needs Review'
-
-  - directory: './swagger-validation'
-    package-ecosystem: 'github-actions'
-    schedule:
-      interval: 'daily'
+      interval: 'weekly'
     labels:
       - '[Status] Needs Review'
